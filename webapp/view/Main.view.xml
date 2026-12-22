@@ -1,0 +1,359 @@
+<mvc:View controllerName="yrefxppm.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:html="http://www.w3.org/1999/xhtml">
+    <!-- TAB CONTENT PANELS - controlled by onTabSelect in controller -->
+    <!-- id="panelOverview"   visible="true"  -->
+    <!-- id="panelContracts"  visible="false" -->
+    <!-- id="panelExpiry"     visible="false" -->
+    <!-- id="panelRenewal"    visible="false" -->
+    <!-- id="panelFinancial"  visible="false" -->
+    <!-- id="panelDates"      visible="false" -->
+    <!-- id="panelVendor"     visible="false" -->
+    <!-- id="panelDocs"       visible="false" -->
+
+    <Page id="page" showHeader="false" class="dashPage">
+        <content>
+            <ScrollContainer height="100%" vertical="true" horizontal="false">
+            <VBox>
+
+                <!-- ══════════════════════════════════════════════
+                     HEADER
+                     ══════════════════════════════════════════════ -->
+                <html:div class="dashHeader">
+                    <html:div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;">
+                        <html:div>
+                        <!--    <html:p class="dashTitle">"{mockdata>/Header/Title}"</html:p>
+                            <html:p class="dashSubtitle">{mockdata>/Header/Subtitle}</html:p>
+                            -->
+                            <VBox id="VBOX">
+                            <Text class="dashTitle" id="RD" text="{mockdata>/Header/Title}" wrapping="true" renderWhitespace="true"/>
+                            
+                            <Text class="dashSubtitle" id="RD1" text="{mockdata>/Header/Subtitle}" wrapping="true" renderWhitespace="true"/>
+                            </VBox>
+                        </html:div>
+                        <html:div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                            <html:div>
+                                <html:p class="filterLabel">Time Period</html:p>
+                                <Select id="timePeriodSel" width="14rem">
+                                    <items><core:Item key="FY2026" text="FY2026 (Apr 2025 - Mar 2026)"/></items>
+                                </Select>
+                            </html:div>
+                            <html:div>
+                                <html:p class="filterLabel">Company Code</html:p>
+                                <Select id="companySel" width="8rem">
+                                    <items><core:Item key="All" text="All"/></items>
+                                </Select>
+                            </html:div>
+                            <html:div>
+                                <html:p class="filterLabel">Region</html:p>
+                                <Select id="regionSel" width="8rem">
+                                    <items><core:Item key="All" text="All"/></items>
+                                </Select>
+                            </html:div>
+                            <html:div style="align-self:flex-end;">
+                                <Button text="Apply" type="Emphasized" press=".onApplyFilter"/>
+                            </html:div>
+                        </html:div>
+                    </html:div>
+
+                    <!-- Tab Bar -->
+                    <IconTabBar id="mainTabs" class="dashTabs" expanded="true" stretchContentHeight="false" select=".onTabSelect">
+                        <items>
+                            <IconTabFilter text="Overview"           key="overview"/>
+                            <IconTabFilter text="Contract Analysis"  key="contracts"/>
+                            <IconTabFilter text="Expiry Risk"        key="expiry"/>
+                            <IconTabFilter text="Renewal Analytics"  key="renewal"/>
+                            <IconTabFilter text="Financial Impact"   key="financial"/>
+                            <IconTabFilter text="Key Dates"          key="dates"/>
+                            <IconTabFilter text="Vendor Analysis"    key="vendor"/>
+                            <IconTabFilter text="Documents"          key="docs"/>
+                        </items>
+                    </IconTabBar>
+                </html:div>
+
+                <!-- ══════════════════════════════════════════════
+                     KPI TILES ROW
+                     ══════════════════════════════════════════════ -->
+                <VBox id="panelOverview" visible="true">
+                <html:div class="kpiRow">
+                    <html:div class="kpiTile blue">
+                        <html:span style="font-size:1.3rem;color:#0070f2;">&#128196;</html:span>
+                        <html:span class="kpiValue">980</html:span>
+                        <html:span class="kpiLabel">Active Leases</html:span>
+                        <html:span class="kpiTrend up">↑ +2%</html:span>
+                        <html:span class="kpiSub">vs. last year</html:span>
+                    </html:div>
+                    <html:div class="kpiTile blue">
+                        <html:span style="font-size:1.3rem;color:#0070f2;">₹</html:span>
+                        <html:span class="kpiValue">₹ 1,250 Cr</html:span>
+                        <html:span class="kpiLabel">Total Annual Rent</html:span>
+                        <html:span class="kpiTrend up">↑ +8%</html:span>
+                        <html:span class="kpiSub">vs. last year</html:span>
+                    </html:div>
+                    <html:div class="kpiTile blue">
+                        <html:span style="font-size:1.3rem;color:#0070f2;">₹</html:span>
+                        <html:span class="kpiValue">₹ 142 Cr</html:span>
+                        <html:span class="kpiLabel">Avg. Annual Rent</html:span>
+                        <html:span class="kpiTrend up">↑ +5%</html:span>
+                        <html:span class="kpiSub">vs. last year</html:span>
+                    </html:div>
+                    <html:div class="kpiTile red">
+                        <html:span style="font-size:1.3rem;color:#e00;">⚠</html:span>
+                        <html:span class="kpiValue" style="color:#e00;">57</html:span>
+                        <html:span class="kpiLabel">Expiring ≤ 90 Days</html:span>
+                        <html:span class="kpiTrend down">↑ +28%</html:span>
+                        <html:span class="kpiSub">vs. last year</html:span>
+                    </html:div>
+                    <html:div class="kpiTile orange">
+                        <html:span style="font-size:1.3rem;color:#f60;">⏱</html:span>
+                        <html:span class="kpiValue" style="color:#f60;">124</html:span>
+                        <html:span class="kpiLabel">Expiring in 91-180 Days</html:span>
+                        <html:span class="kpiTrend down">↑ +12%</html:span>
+                        <html:span class="kpiSub">vs. last year</html:span>
+                    </html:div>
+                    <html:div class="kpiTile green">
+                        <html:span style="font-size:1.3rem;color:#0a0;">📅</html:span>
+                        <html:span class="kpiValue" style="color:#0a0;">799</html:span>
+                        <html:span class="kpiLabel">Valid > 180 Days</html:span>
+                        <html:span class="kpiTrend up">↑ +3%</html:span>
+                        <html:span class="kpiSub">vs. last year</html:span>
+                    </html:div>
+                    <html:div class="kpiTile green">
+                        <html:span style="font-size:1.3rem;color:#0a0;">💰</html:span>
+                        <html:span class="kpiValue" style="color:#0a0;">₹ 185 Cr</html:span>
+                        <html:span class="kpiLabel">Potential Savings</html:span>
+                        <html:span class="kpiSub">Through renegotiation</html:span>
+                    </html:div>
+                    <html:div class="kpiTile blue">
+                        <html:span style="font-size:1.3rem;color:#0070f2;">🔄</html:span>
+                        <html:span class="kpiValue">92%</html:span>
+                        <html:span class="kpiLabel">Renewal Success Rate</html:span>
+                        <html:span class="kpiTrend up">↑ +6%</html:span>
+                        <html:span class="kpiSub">vs. last year</html:span>
+                    </html:div>
+                </html:div>
+
+                <!-- ══════════════════════════════════════════════
+                     ROW 1 – Expiry Risk | Renewal Status | Financial Impact
+                     ══════════════════════════════════════════════ -->
+                <html:div class="dashGrid">
+
+                    <!-- Expiry Risk -->
+                    <html:div class="dashCard">
+                        <html:p class="cardTitle">🔴 Lease Expiry Risk</html:p>
+                        <html:div class="riskCenter">
+                            <html:span class="riskBigNum">57</html:span>
+                            <html:span style="color:#e00;font-size:0.85rem;">High Risk Leases</html:span>
+                        </html:div>
+                        <html:div class="riskLegend">
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#e00;"></html:span><html:span>≤ 30 days: 18 leases</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#f60;"></html:span><html:span>31-60 days: 22 leases</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#fa0;"></html:span><html:span>61-90 days: 17 leases</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#fc0;"></html:span><html:span>91-180 days: 124 leases</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#0a0;"></html:span><html:span>&gt;180 days: 799 leases</html:span></html:div>
+                        </html:div>
+                    </html:div>
+
+                    <!-- Renewal Status -->
+                    <html:div class="dashCard">
+                        <html:p class="cardTitle">🔄 Renewal Status</html:p>
+                        <html:div class="riskCenter">
+                            <html:span class="riskBigNum">980</html:span>
+                            <html:span style="color:#555;font-size:0.85rem;">Total Contracts</html:span>
+                        </html:div>
+                        <html:div class="riskLegend">
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#0a0;"></html:span><html:span>Renewed: 412 (42%)</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#0070f2;"></html:span><html:span>In Progress: 235 (24%)</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#fa0;"></html:span><html:span>Pending Review: 181 (18%)</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#e00;"></html:span><html:span>Expired: 57 (6%)</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#999;"></html:span><html:span>Not Started: 95 (10%)</html:span></html:div>
+                        </html:div>
+                    </html:div>
+
+                    <!-- Financial Impact -->
+                    <html:div class="dashCard">
+                        <html:p class="cardTitle">💰 Financial Impact</html:p>
+                        <html:div class="fiBars">
+                            <html:div class="fiRow">
+                                <html:span class="fiBarLabel">Current Rent</html:span>
+                                <html:div class="fiBarTrack"><html:div class="fiBarFill" style="width:85%;background:#0070f2;"></html:div></html:div>
+                                <html:span style="font-size:0.8rem;color:#333;">₹1,250 Cr</html:span>
+                            </html:div>
+                            <html:div class="fiRow">
+                                <html:span class="fiBarLabel">Projected Rent</html:span>
+                                <html:div class="fiBarTrack"><html:div class="fiBarFill" style="width:75%;background:#fa0;"></html:div></html:div>
+                                <html:span style="font-size:0.8rem;color:#333;">₹1,065 Cr</html:span>
+                            </html:div>
+                            <html:div class="fiRow">
+                                <html:span class="fiBarLabel">Potential Savings</html:span>
+                                <html:div class="fiBarTrack"><html:div class="fiBarFill" style="width:15%;background:#0a0;"></html:div></html:div>
+                                <html:span style="font-size:0.8rem;color:#0a0;">₹185 Cr</html:span>
+                            </html:div>
+                        </html:div>
+                        <html:p class="fiNote">* Savings achievable through renegotiation of 57 high-risk leases</html:p>
+                    </html:div>
+
+                    <!-- Portfolio Breakdown -->
+                    <html:div class="dashCard">
+                        <html:p class="cardTitle">🏢 Portfolio by Type</html:p>
+                        <html:div class="riskLegend">
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#0070f2;"></html:span><html:span>Office: 312 (32%)</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#0a0;"></html:span><html:span>Retail: 245 (25%)</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#fa0;"></html:span><html:span>Warehouse: 196 (20%)</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#9b59b6;"></html:span><html:span>Industrial: 147 (15%)</html:span></html:div>
+                            <html:div class="riskRow"><html:span class="riskDot" style="background:#999;"></html:span><html:span>Other: 80 (8%)</html:span></html:div>
+                        </html:div>
+                    </html:div>
+
+                </html:div>
+
+                <!-- ══════════════════════════════════════════════
+                     ROW 2 – Expiring Contracts | Top Properties
+                     ══════════════════════════════════════════════ -->
+                <html:div class="dashGrid" style="grid-template-columns:1fr 1fr;">
+
+                    <html:div class="dashCard">
+                        <html:p class="cardTitle">⚠ Expiring Contracts (Next 90 Days)</html:p>
+                        <t:Table rows="{mockdata>/ExpiringContracts}" visibleRowCount="5" selectionMode="None" alternateRowColors="true" class="dashTable">
+                            <t:columns>
+                                <t:Column width="8rem"><Label text="Contract ID"/><t:template><Text text="{mockdata>ContractId}"/></t:template></t:Column>
+                                <t:Column width="14rem"><Label text="Property"/><t:template><Text text="{mockdata>Property}"/></t:template></t:Column>
+                                <t:Column width="7rem"><Label text="Days Left"/><t:template><Text text="{mockdata>DaysLeft}"/></t:template></t:Column>
+                                <t:Column width="10rem"><Label text="Action"/><t:template><Text text="{mockdata>Action}"/></t:template></t:Column>
+                            </t:columns>
+                        </t:Table>
+                    </html:div>
+
+                    <html:div class="dashCard">
+                        <html:p class="cardTitle">🏆 Top Properties by Annual Rent</html:p>
+                        <t:Table rows="{mockdata>/TopProperties}" visibleRowCount="5" selectionMode="None" alternateRowColors="true" class="dashTable">
+                            <t:columns>
+                                <t:Column width="14rem"><Label text="Property"/><t:template><Text text="{mockdata>Property}"/></t:template></t:Column>
+                                <t:Column width="10rem"><Label text="Location"/><t:template><Text text="{mockdata>Location}"/></t:template></t:Column>
+                                <t:Column width="7rem"><Label text="Contracts"/><t:template><Text text="{mockdata>Contracts}"/></t:template></t:Column>
+                                <t:Column width="10rem"><Label text="Annual Rent"/><t:template><Text text="{mockdata>AnnualRent}"/></t:template></t:Column>
+                                <t:Column width="10rem"><Label text="Expiry &lt;1Y"/><t:template><Text text="{mockdata>ExpiryNext1Y}"/></t:template></t:Column>
+                            </t:columns>
+                        </t:Table>
+                    </html:div>
+
+                </html:div>
+
+                <!-- ══════════════════════════════════════════════
+                     ROW 3 – Vendor Analysis | Executive Insights
+                     ══════════════════════════════════════════════ -->
+                <html:div class="dashGrid" style="grid-template-columns:1fr 1fr;">
+
+                    <html:div class="dashCard">
+                        <html:p class="cardTitle">🤝 Vendor Analysis</html:p>
+                        <t:Table rows="{mockdata>/VendorAnalysis}" visibleRowCount="5" selectionMode="None" alternateRowColors="true" class="dashTable">
+                            <t:columns>
+                                <t:Column width="14rem"><Label text="Lessor"/><t:template><Text text="{mockdata>Lessor}"/></t:template></t:Column>
+                                <t:Column width="8rem"><Label text="Contracts"/><t:template><Text text="{mockdata>Contracts}"/></t:template></t:Column>
+                                <t:Column width="10rem"><Label text="Annual Rent"/><t:template><Text text="{mockdata>AnnualRent}"/></t:template></t:Column>
+                                <t:Column width="8rem"><Label text="% of Total"/><t:template><Text text="{mockdata>PctOfTotal}"/></t:template></t:Column>
+                            </t:columns>
+                        </t:Table>
+                    </html:div>
+
+                    <html:div class="dashCard">
+                        <html:p class="cardTitle">💡 Executive Insights</html:p>
+                        <html:div class="insightGrid">
+                            <html:div class="insightCard success">
+                                <html:span style="font-size:1.2rem;">✅</html:span>
+                                <html:p style="font-weight:600;margin:0.25rem 0;">Renewal Rate Exceeds Target</html:p>
+                                <html:p style="font-size:0.8rem;color:#555;margin:0;">92% renewal rate vs 85% target — portfolio health strong.</html:p>
+                            </html:div>
+                            <html:div class="insightCard warning">
+                                <html:span style="font-size:1.2rem;">⚠</html:span>
+                                <html:p style="font-weight:600;margin:0.25rem 0;">57 Leases Need Immediate Action</html:p>
+                                <html:p style="font-size:0.8rem;color:#555;margin:0;">Expiring within 90 days — initiate renewal or exit strategy.</html:p>
+                            </html:div>
+                            <html:div class="insightCard info">
+                                <html:span style="font-size:1.2rem;">💰</html:span>
+                                <html:p style="font-weight:600;margin:0.25rem 0;">₹185 Cr Savings Opportunity</html:p>
+                                <html:p style="font-size:0.8rem;color:#555;margin:0;">Renegotiating 57 high-risk leases could yield significant savings.</html:p>
+                            </html:div>
+                            <html:div class="insightCard error">
+                                <html:span style="font-size:1.2rem;">📈</html:span>
+                                <html:p style="font-weight:600;margin:0.25rem 0;">Rent Escalation Trend</html:p>
+                                <html:p style="font-size:0.8rem;color:#555;margin:0;">Average rent up 8% YoY — review escalation clauses.</html:p>
+                            </html:div>
+                        </html:div>
+                    </html:div>
+
+                </html:div>
+
+                </VBox>
+
+                <!-- Contract Analysis Tab -->
+                <VBox id="panelContracts" visible="false">
+                    <html:div class="kpiRow">
+                        <html:div class="kpiTile blue"><html:span class="kpiValue">980</html:span><html:span class="kpiLabel">Total Contracts</html:span></html:div>
+                        <html:div class="kpiTile green"><html:span class="kpiValue">912</html:span><html:span class="kpiLabel">Active Contracts</html:span></html:div>
+                        <html:div class="kpiTile red"><html:span class="kpiValue">35</html:span><html:span class="kpiLabel">Expired Contracts</html:span></html:div>
+                        <html:div class="kpiTile orange"><html:span class="kpiValue">5.2 yrs</html:span><html:span class="kpiLabel">Average Duration</html:span></html:div>
+                    </html:div>
+                    <html:div class="dashGrid" style="grid-template-columns:1fr 1fr 1fr;">
+                        <html:div class="dashCard"><html:p class="cardTitle">Contracts by Type</html:p><t:Table rows="{mockdata>/ContractAnalysisSummary/ByType}" visibleRowCount="5" selectionMode="None"><t:columns><t:Column><Label text="Type"/><t:template><Text text="{mockdata>Type}"/></t:template></t:Column><t:Column><Label text="Count"/><t:template><Text text="{mockdata>Count}"/></t:template></t:Column><t:Column><Label text="Share"/><t:template><Text text="{mockdata>Pct}"/></t:template></t:Column></t:columns></t:Table></html:div>
+                        <html:div class="dashCard"><html:p class="cardTitle">Contracts by Status</html:p><t:Table rows="{mockdata>/ContractAnalysisSummary/ByStatus}" visibleRowCount="3" selectionMode="None"><t:columns><t:Column><Label text="Status"/><t:template><Text text="{mockdata>Status}"/></t:template></t:Column><t:Column><Label text="Count"/><t:template><Text text="{mockdata>Count}"/></t:template></t:Column><t:Column><Label text="Share"/><t:template><Text text="{mockdata>Pct}"/></t:template></t:Column></t:columns></t:Table></html:div>
+                        <html:div class="dashCard"><html:p class="cardTitle">Portfolio Snapshot</html:p><html:div class="riskLegend"><html:div class="riskRow"><html:span>New contracts this year</html:span><html:span class="riskCount">68</html:span></html:div><html:div class="riskRow"><html:span>Terminated contracts</html:span><html:span class="riskCount">33</html:span></html:div><html:div class="riskRow"><html:span>Average duration</html:span><html:span class="riskCount">5.2 years</html:span></html:div></html:div></html:div>
+                    </html:div>
+                    <html:div class="dashCard" style="margin:0 1.5rem 0.75rem;"><html:p class="cardTitle">Contract Portfolio</html:p><t:Table rows="{mockdata>/ContractAnalysis}" visibleRowCount="8" selectionMode="None" alternateRowColors="true"><t:columns><t:Column width="7rem"><Label text="Contract"/><t:template><Link text="{mockdata>ContractId}" press=".onViewContract"/></t:template></t:Column><t:Column width="14rem"><Label text="Property"/><t:template><Text text="{mockdata>Property}"/></t:template></t:Column><t:Column width="9rem"><Label text="Lessor"/><t:template><Text text="{mockdata>Lessor}"/></t:template></t:Column><t:Column width="7rem"><Label text="Type"/><t:template><Text text="{mockdata>Type}"/></t:template></t:Column><t:Column width="8rem"><Label text="Annual Rent"/><t:template><Text text="{mockdata>AnnualRent}"/></t:template></t:Column><t:Column width="7rem"><Label text="End Date"/><t:template><Text text="{mockdata>EndDate}"/></t:template></t:Column><t:Column width="7rem"><Label text="Renewal"/><t:template><Text text="{mockdata>RenewalStatus}"/></t:template></t:Column><t:Column width="5rem"><Label text="Risk"/><t:template><ObjectStatus text="{mockdata>Risk}" state="{path:'mockdata>Risk', formatter:'.formatter.statusState'}"/></t:template></t:Column></t:columns></t:Table></html:div>
+                </VBox>
+
+                <!-- Expiry Risk Tab -->
+                <VBox id="panelExpiry" visible="false">
+                    <html:div class="kpiRow"><html:div class="kpiTile red"><html:span class="kpiValue">57</html:span><html:span class="kpiLabel">Expiring within 90 days</html:span></html:div><html:div class="kpiTile orange"><html:span class="kpiValue">124</html:span><html:span class="kpiLabel">Expiring in 91–180 days</html:span></html:div><html:div class="kpiTile green"><html:span class="kpiValue">799</html:span><html:span class="kpiLabel">Safe beyond 180 days</html:span></html:div></html:div>
+                    <html:div class="dashGrid" style="grid-template-columns:1fr 2fr;"><html:div class="dashCard"><html:p class="cardTitle">Expiry Buckets</html:p><t:Table rows="{mockdata>/ExpiryRiskBuckets}" visibleRowCount="5" selectionMode="None"><t:columns><t:Column><Label text="Risk Bucket"/><t:template><Text text="{mockdata>Label}"/></t:template></t:Column><t:Column width="5rem"><Label text="Count"/><t:template><Text text="{mockdata>Count}"/></t:template></t:Column><t:Column width="5rem"><Label text="Share"/><t:template><Text text="{mockdata>Pct}"/></t:template></t:Column></t:columns></t:Table></html:div><html:div class="dashCard"><html:p class="cardTitle">Detailed Expiry Watchlist</html:p><t:Table rows="{mockdata>/ExpiryRiskDetails}" visibleRowCount="8" selectionMode="None" alternateRowColors="true"><t:columns><t:Column width="7rem"><Label text="Contract"/><t:template><Link text="{mockdata>ContractId}" press=".onViewContract"/></t:template></t:Column><t:Column width="14rem"><Label text="Property"/><t:template><Text text="{mockdata>Property}"/></t:template></t:Column><t:Column width="8rem"><Label text="Expiry"/><t:template><Text text="{mockdata>ExpiryDate}"/></t:template></t:Column><t:Column width="5rem"><Label text="Days"/><t:template><Text text="{mockdata>DaysLeft}"/></t:template></t:Column><t:Column width="8rem"><Label text="Annual Rent"/><t:template><Text text="{mockdata>AnnualRent}"/></t:template></t:Column><t:Column width="8rem"><Label text="Risk"/><t:template><ObjectStatus text="{mockdata>Risk}" state="{path:'mockdata>Risk', formatter:'.formatter.riskState'}"/></t:template></t:Column><t:Column width="10rem"><Label text="Recommended Action"/><t:template><Text text="{mockdata>Action}"/></t:template></t:Column></t:columns></t:Table></html:div></html:div>
+                </VBox>
+
+                <!-- Renewal Analytics Tab -->
+                <VBox id="panelRenewal" visible="false">
+                    <html:div class="kpiRow"><html:div class="kpiTile blue"><html:span class="kpiValue">181</html:span><html:span class="kpiLabel">Contracts for Renewal</html:span></html:div><html:div class="kpiTile green"><html:span class="kpiValue">68</html:span><html:span class="kpiLabel">Completed</html:span></html:div><html:div class="kpiTile orange"><html:span class="kpiValue">78</html:span><html:span class="kpiLabel">In Progress</html:span></html:div><html:div class="kpiTile blue"><html:span class="kpiValue">74%</html:span><html:span class="kpiLabel">Average Probability</html:span></html:div><html:div class="kpiTile green"><html:span class="kpiValue">₹185 Cr</html:span><html:span class="kpiLabel">Potential Savings</html:span></html:div></html:div>
+                    <html:div class="dashCard" style="margin:0 1.5rem 0.75rem;"><html:p class="cardTitle">Renewal Negotiation Pipeline</html:p><t:Table rows="{mockdata>/RenewalAnalysis}" visibleRowCount="8" selectionMode="None" alternateRowColors="true"><t:columns><t:Column width="7rem"><Label text="Contract"/><t:template><Link text="{mockdata>ContractId}" press=".onViewContract"/></t:template></t:Column><t:Column width="14rem"><Label text="Property"/><t:template><Text text="{mockdata>Property}"/></t:template></t:Column><t:Column width="8rem"><Label text="Current Rent"/><t:template><Text text="{mockdata>CurrentRent}"/></t:template></t:Column><t:Column width="8rem"><Label text="Proposed Rent"/><t:template><Text text="{mockdata>ProposedRent}"/></t:template></t:Column><t:Column width="7rem"><Label text="Saving"/><t:template><Text text="{mockdata>Saving}"/></t:template></t:Column><t:Column width="9rem"><Label text="Status"/><t:template><Text text="{mockdata>NegotiationStatus}"/></t:template></t:Column><t:Column width="5rem"><Label text="Probability"/><t:template><ProgressIndicator percentValue="{mockdata>Probability}" displayValue="{mockdata>Probability}%" state="None"/></t:template></t:Column><t:Column width="8rem"><Label text="Deadline"/><t:template><Text text="{mockdata>Deadline}"/></t:template></t:Column><t:Column width="8rem"><Label text="Owner"/><t:template><Text text="{mockdata>AssignedTo}"/></t:template></t:Column><t:Column width="7rem"><Label text="Action"/><t:template><Button text="Renew" type="Transparent" press=".onRenewContract"/></t:template></t:Column></t:columns></t:Table></html:div>
+                </VBox>
+
+                <!-- Financial Impact Tab -->
+                <VBox id="panelFinancial" visible="false">
+                    <html:div class="kpiRow"><html:div class="kpiTile blue"><html:span class="kpiValue">₹1,250 Cr</html:span><html:span class="kpiLabel">Current Annual Rent</html:span></html:div><html:div class="kpiTile orange"><html:span class="kpiValue">₹1,065 Cr</html:span><html:span class="kpiLabel">Projected Rent</html:span></html:div><html:div class="kpiTile green"><html:span class="kpiValue">₹185 Cr</html:span><html:span class="kpiLabel">Potential Savings</html:span></html:div><html:div class="kpiTile green"><html:span class="kpiValue">14.8%</html:span><html:span class="kpiLabel">Savings Percentage</html:span></html:div></html:div>
+                    <html:div class="dashGrid" style="grid-template-columns:1fr 1fr;"><html:div class="dashCard"><html:p class="cardTitle">Savings by Category</html:p><t:Table rows="{mockdata>/FinancialImpactDetails}" visibleRowCount="5" selectionMode="None"><t:columns><t:Column><Label text="Category"/><t:template><Text text="{mockdata>Category}"/></t:template></t:Column><t:Column><Label text="Current"/><t:template><Text text="₹ {mockdata>CurrentRentCr} Cr"/></t:template></t:Column><t:Column><Label text="Projected"/><t:template><Text text="₹ {mockdata>ProjectedRentCr} Cr"/></t:template></t:Column><t:Column><Label text="Savings"/><t:template><ObjectStatus text="₹ {mockdata>SavingCr} Cr" state="Success"/></t:template></t:Column></t:columns></t:Table></html:div><html:div class="dashCard"><html:p class="cardTitle">Quarterly Financial Outlook</html:p><t:Table rows="{mockdata>/FinancialImpactSummary/QuarterlyBreakdown}" visibleRowCount="4" selectionMode="None"><t:columns><t:Column><Label text="Quarter"/><t:template><Text text="{mockdata>Quarter}"/></t:template></t:Column><t:Column><Label text="Rent (₹ Cr)"/><t:template><Text text="{mockdata>RentCr}"/></t:template></t:Column><t:Column><Label text="Potential Saving (₹ Cr)"/><t:template><Text text="{mockdata>SavingCr}"/></t:template></t:Column></t:columns></t:Table></html:div></html:div>
+                </VBox>
+
+                <!-- Key Dates Tab -->
+                <VBox id="panelDates" visible="false">
+                    <html:div class="kpiRow"><html:div class="kpiTile red"><html:span class="kpiValue">5</html:span><html:span class="kpiLabel">Critical Events</html:span></html:div><html:div class="kpiTile orange"><html:span class="kpiValue">12</html:span><html:span class="kpiLabel">High Priority Events</html:span></html:div><html:div class="kpiTile blue"><html:span class="kpiValue">24</html:span><html:span class="kpiLabel">Due within 90 Days</html:span></html:div></html:div>
+                    <html:div class="dashCard" style="margin:0 1.5rem 0.75rem;"><html:p class="cardTitle">Upcoming Lease Calendar</html:p><t:Table rows="{mockdata>/KeyDates}" visibleRowCount="10" selectionMode="None" alternateRowColors="true"><t:columns><t:Column width="7rem"><Label text="Event ID"/><t:template><Text text="{mockdata>EventId}"/></t:template></t:Column><t:Column width="8rem"><Label text="Contract"/><t:template><Text text="{mockdata>ContractId}"/></t:template></t:Column><t:Column width="13rem"><Label text="Property"/><t:template><Text text="{mockdata>Property}"/></t:template></t:Column><t:Column width="9rem"><Label text="Event Type"/><t:template><Text text="{mockdata>EventType}"/></t:template></t:Column><t:Column width="8rem"><Label text="Date"/><t:template><Text text="{mockdata>EventDate}"/></t:template></t:Column><t:Column width="6rem"><Label text="Priority"/><t:template><ObjectStatus text="{mockdata>Priority}" state="{path:'mockdata>Priority', formatter:'.formatter.priorityState'}"/></t:template></t:Column><t:Column width="8rem"><Label text="Assigned To"/><t:template><Text text="{mockdata>AssignedTo}"/></t:template></t:Column><t:Column width="16rem"><Label text="Notes"/><t:template><Text text="{mockdata>Notes}"/></t:template></t:Column></t:columns></t:Table></html:div>
+                </VBox>
+
+                <!-- Vendor Analysis Tab -->
+                <VBox id="panelVendor" visible="false">
+                    <html:div class="kpiRow"><html:div class="kpiTile blue"><html:span class="kpiValue">245</html:span><html:span class="kpiLabel">Total Lessors</html:span></html:div><html:div class="kpiTile green"><html:span class="kpiValue">85%</html:span><html:span class="kpiLabel">Average Renewal Rate</html:span></html:div><html:div class="kpiTile orange"><html:span class="kpiValue">3</html:span><html:span class="kpiLabel">High-Risk Lessors</html:span></html:div><html:div class="kpiTile blue"><html:span class="kpiValue">₹1,250 Cr</html:span><html:span class="kpiLabel">Annual Rent</html:span></html:div></html:div>
+                    <html:div class="dashCard" style="margin:0 1.5rem 0.75rem;"><html:p class="cardTitle">Vendor and Lessor Directory</html:p><t:Table rows="{mockdata>/VendorAnalysisDetails}" visibleRowCount="10" selectionMode="None" alternateRowColors="true"><t:columns><t:Column width="13rem"><Label text="Lessor"/><t:template><Text text="{mockdata>Lessor}"/></t:template></t:Column><t:Column width="6rem"><Label text="Contracts"/><t:template><Text text="{mockdata>Contracts}"/></t:template></t:Column><t:Column width="8rem"><Label text="Annual Rent"/><t:template><Text text="{mockdata>AnnualRent}"/></t:template></t:Column><t:Column width="7rem"><Label text="Share"/><t:template><Text text="{mockdata>PctOfTotal}"/></t:template></t:Column><t:Column width="8rem"><Label text="Renewal Rate"/><t:template><Text text="{mockdata>RenewalRate}"/></t:template></t:Column><t:Column width="8rem"><Label text="Risk"/><t:template><ObjectStatus text="{mockdata>RiskLevel}" state="{path:'mockdata>RiskLevel', formatter:'.formatter.riskState'}"/></t:template></t:Column><t:Column width="10rem"><Label text="Contact"/><t:template><Link text="{mockdata>ContactPerson}" press=".onContactVendor"/></t:template></t:Column><t:Column width="12rem"><Label text="Email"/><t:template><Text text="{mockdata>ContactEmail}"/></t:template></t:Column><t:Column width="8rem"><Label text="Next Review"/><t:template><Text text="{mockdata>NextReview}"/></t:template></t:Column></t:columns></t:Table></html:div>
+                </VBox>
+
+                <!-- Documents Tab -->
+                <VBox id="panelDocs" visible="false">
+                    <html:div class="kpiRow"><html:div class="kpiTile blue"><html:span class="kpiValue">1,842</html:span><html:span class="kpiLabel">Total Documents</html:span></html:div><html:div class="kpiTile green"><html:span class="kpiValue">1,650</html:span><html:span class="kpiLabel">Active Documents</html:span></html:div><html:div class="kpiTile red"><html:span class="kpiValue">112</html:span><html:span class="kpiLabel">Expired Documents</html:span></html:div><html:div class="kpiTile orange"><html:span class="kpiValue">80</html:span><html:span class="kpiLabel">Draft Documents</html:span></html:div></html:div>
+                    <html:div class="dashCard" style="margin:0 1.5rem 0.75rem;"><html:p class="cardTitle">Document Repository</html:p><t:Table rows="{mockdata>/Documents}" visibleRowCount="12" selectionMode="None" alternateRowColors="true"><t:columns><t:Column width="6rem"><Label text="Doc ID"/><t:template><Text text="{mockdata>DocId}"/></t:template></t:Column><t:Column width="7rem"><Label text="Contract"/><t:template><Text text="{mockdata>ContractId}"/></t:template></t:Column><t:Column width="13rem"><Label text="Property"/><t:template><Text text="{mockdata>Property}"/></t:template></t:Column><t:Column width="10rem"><Label text="Document Type"/><t:template><Text text="{mockdata>DocType}"/></t:template></t:Column><t:Column width="16rem"><Label text="File Name"/><t:template><Link text="{mockdata>FileName}" press=".onDownloadDoc"/></t:template></t:Column><t:Column width="8rem"><Label text="Uploaded By"/><t:template><Text text="{mockdata>UploadedBy}"/></t:template></t:Column><t:Column width="7rem"><Label text="Size"/><t:template><Text text="{mockdata>FileSize}"/></t:template></t:Column><t:Column width="7rem"><Label text="Status"/><t:template><ObjectStatus text="{mockdata>Status}" state="{path:'mockdata>Status', formatter:'.formatter.statusState'}"/></t:template></t:Column><t:Column width="7rem"><Label text="Action"/><t:template><Button icon="sap-icon://download" type="Transparent" tooltip="Download" press=".onDownloadDoc"/></t:template></t:Column></t:columns></t:Table></html:div>
+                </VBox>
+
+                <!-- ══════════════════════════════════════════════
+                     QUICK ACTIONS
+                     ══════════════════════════════════════════════ -->
+                <html:div class="qaRow">
+                    <Button id="btnCreateContract" text="+ Create Contract" type="Emphasized" press=".onCreateContract"/>
+                    <Button id="btnManageRenewals" text="Manage Renewals" type="Default" press=".onManageRenewals"/>
+                    <Button id="btnDownloadReport" text="Download Report" type="Default" press=".onDownloadReport"/>
+                    <Button id="btnAnalytics" text="Analytics" type="Default" press=".onOpenAnalytics"/>
+                </html:div>
+
+            </VBox>
+            </ScrollContainer>
+        </content>
+    </Page>
+</mvc:View>

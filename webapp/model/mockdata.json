@@ -1,0 +1,442 @@
+{
+  "Header": {
+    "Title": "Lease Intelligence",
+    "Subtitle": "Manage lease portfolio, mitigate risks, and maximize value",
+    "TimePeriod": "FY2026 (Apr 2025 - Mar 2026)",
+    "CompanyCode": "All",
+    "Region": "All"
+  },
+
+  "KPITiles": [
+    { "Id": "K1", "Icon": "sap-icon://document-text", "Value": "980",      "Label": "Active Leases",           "Trend": "+2%",  "TrendUp": true,  "Sub": "vs. last year",  "Color": "blue"   },
+    { "Id": "K2", "Icon": "sap-icon://money-bills",   "Value": "₹ 1,250 Cr","Label": "Total Annual Rent",       "Trend": "+8%",  "TrendUp": true,  "Sub": "vs. last year",  "Color": "blue"   },
+    { "Id": "K3", "Icon": "sap-icon://money-bills",   "Value": "₹ 142 Cr",  "Label": "Avg. Annual Rent",        "Trend": "+5%",  "TrendUp": true,  "Sub": "vs. last year",  "Color": "blue"   },
+    { "Id": "K4", "Icon": "sap-icon://alert",         "Value": "57",         "Label": "Expiring ≤ 90 Days",      "Trend": "+28%", "TrendUp": false, "Sub": "vs. last year",  "Color": "red"    },
+    { "Id": "K5", "Icon": "sap-icon://time-overtime", "Value": "124",        "Label": "Expiring in 91-180 Days", "Trend": "+12%", "TrendUp": false, "Sub": "vs. last year",  "Color": "orange" },
+    { "Id": "K6", "Icon": "sap-icon://calendar",      "Value": "799",        "Label": "Valid > 180 Days",        "Trend": "+3%",  "TrendUp": true,  "Sub": "vs. last year",  "Color": "green"  },
+    { "Id": "K7", "Icon": "sap-icon://expense-report","Value": "₹ 185 Cr",  "Label": "Potential Savings",       "Trend": "",     "TrendUp": true,  "Sub": "Through renegotiation", "Color": "green" },
+    { "Id": "K8", "Icon": "sap-icon://synchronize",   "Value": "92%",        "Label": "Renewal Success Rate",    "Trend": "+6%",  "TrendUp": true,  "Sub": "vs. last year",  "Color": "blue"   }
+  ],
+
+  "ExpiryRisk": {
+    "HighRiskCount": 57,
+    "Buckets": [
+      { "Label": "≤ 30 Days",    "Count": 25,  "Pct": "2.6%",  "Color": "#e00" },
+      { "Label": "31 - 60 Days", "Count": 32,  "Pct": "3.3%",  "Color": "#e60" },
+      { "Label": "61 - 90 Days", "Count": 46,  "Pct": "4.7%",  "Color": "#f90" },
+      { "Label": "91 - 180 Days","Count": 124, "Pct": "12.7%", "Color": "#fc0" },
+      { "Label": "> 180 Days",   "Count": 799, "Pct": "81.6%", "Color": "#3a3" }
+    ]
+  },
+
+  "RenewalStatus": {
+    "Total": 980,
+    "Items": [
+      { "Label": "Renewed",        "Count": 650, "Pct": "66%", "Color": "#3a3" },
+      { "Label": "In Negotiation", "Count": 120, "Pct": "12%", "Color": "#39f" },
+      { "Label": "To Be Renewed",  "Count": 105, "Pct": "11%", "Color": "#f90" },
+      { "Label": "Not Renewed",    "Count": 35,  "Pct": "4%",  "Color": "#e00" },
+      { "Label": "Terminated",     "Count": 70,  "Pct": "7%",  "Color": "#aaa" }
+    ]
+  },
+
+  "FinancialImpact": {
+    "CurrentRent":    "₹ 1,250 Cr",
+    "ProjectedRent":  "₹ 1,065 Cr",
+    "PotentialSavings":"₹ 185 Cr",
+    "SavingsPct":     "14.8%",
+    "Note": "Potential annual savings of ₹185 Cr (14.8%) through renewal negotiation and contract optimization"
+  },
+
+  "ExpiringContracts": [
+    { "ContractId": "LC1001", "Property": "HYD001", "Location": "Hyderabad", "ExpiryDate": "15-Jan-2027", "AnnualRent": "₹ 2.1 Cr", "Risk": "Red",    "DaysLeft": 45,  "Action": "Renew"    },
+    { "ContractId": "LC1005", "Property": "BLR004", "Location": "Bangalore",  "ExpiryDate": "28-Jan-2027", "AnnualRent": "₹ 1.8 Cr", "Risk": "Red",    "DaysLeft": 58,  "Action": "Negotiate"},
+    { "ContractId": "LC1010", "Property": "DEL007", "Location": "Delhi",      "ExpiryDate": "10-Feb-2027", "AnnualRent": "₹ 3.2 Cr", "Risk": "Orange", "DaysLeft": 71,  "Action": "Review"   },
+    { "ContractId": "LC1022", "Property": "MUM001", "Location": "Mumbai",     "ExpiryDate": "22-Mar-2027", "AnnualRent": "₹ 2.5 Cr", "Risk": "Orange", "DaysLeft": 112, "Action": "Renew"    },
+    { "ContractId": "LC1030", "Property": "PUN001", "Location": "Pune",       "ExpiryDate": "18-Apr-2027", "AnnualRent": "₹ 1.9 Cr", "Risk": "Yellow", "DaysLeft": 139, "Action": "Negotiate"}
+  ],
+
+  "TopProperties": [
+    { "Property": "HYD001", "Location": "Hyderabad", "Contracts": 12, "AnnualRent": "₹ 24 Cr", "ExpiryNext1Y": 8 },
+    { "Property": "BLR004", "Location": "Bangalore",  "Contracts": 10, "AnnualRent": "₹ 18 Cr", "ExpiryNext1Y": 6 },
+    { "Property": "DEL007", "Location": "Delhi",      "Contracts": 8,  "AnnualRent": "₹ 16 Cr", "ExpiryNext1Y": 5 },
+    { "Property": "MUM001", "Location": "Mumbai",     "Contracts": 7,  "AnnualRent": "₹ 14 Cr", "ExpiryNext1Y": 4 },
+    { "Property": "PUN001", "Location": "Pune",       "Contracts": 6,  "AnnualRent": "₹ 11 Cr", "ExpiryNext1Y": 3 }
+  ],
+
+  "RenewalPrediction": {
+    "Probability": 78,
+    "Factors": [
+      { "Icon": "sap-icon://trend-up",   "Color": "green",  "Text": "High property utilization"     },
+      { "Icon": "sap-icon://map",        "Color": "green",  "Text": "Strategic location"             },
+      { "Icon": "sap-icon://business-objects-experience", "Color": "green", "Text": "Long-term business importance" },
+      { "Icon": "sap-icon://trend-down", "Color": "red",    "Text": "Above market rent"              },
+      { "Icon": "sap-icon://building",   "Color": "orange", "Text": "Upcoming supply in area"        }
+    ],
+    "AIInsight": "12 contracts are at high risk of non-renewal. Consider early engagement to avoid business disruption."
+  },
+
+  "PortfolioByType": [
+    { "Type": "Retail Stores", "Count": 520, "Pct": "53%", "Color": "#39f" },
+    { "Type": "Warehouses",    "Count": 210, "Pct": "21%", "Color": "#3a3" },
+    { "Type": "Offices",       "Count": 150, "Pct": "15%", "Color": "#f90" },
+    { "Type": "Land Assets",   "Count": 70,  "Pct": "7%",  "Color": "#a3f" },
+    { "Type": "Others",        "Count": 30,  "Pct": "3%",  "Color": "#aaa" }
+  ],
+
+  "RenewalActions": [
+    { "Action": "Auto Renew Eligible", "Count": 120, "Color": "#3a3" },
+    { "Action": "Renegotiate",         "Count": 280, "Color": "#39f" },
+    { "Action": "Extend",              "Count": 160, "Color": "#f90" },
+    { "Action": "Relocate",            "Count": 45,  "Color": "#fc0" },
+    { "Action": "Terminate",           "Count": 35,  "Color": "#e00" },
+    { "Action": "New Contract",        "Count": 70,  "Color": "#a3f" }
+  ],
+
+  "VendorAnalysis": [
+    { "Lessor": "Inorbit Malls Pvt Ltd", "Contracts": 85,  "AnnualRent": "₹ 145 Cr", "PctOfTotal": "11.6%" },
+    { "Lessor": "DLF Ltd",               "Contracts": 60,  "AnnualRent": "₹ 120 Cr", "PctOfTotal": "9.6%"  },
+    { "Lessor": "Brigade Group",         "Contracts": 48,  "AnnualRent": "₹ 98 Cr",  "PctOfTotal": "7.8%"  },
+    { "Lessor": "Phoenix Group",         "Contracts": 42,  "AnnualRent": "₹ 85 Cr",  "PctOfTotal": "6.8%"  },
+    { "Lessor": "Others",                "Contracts": 745, "AnnualRent": "₹ 802 Cr", "PctOfTotal": "64.2%" }
+  ],
+
+  "ExecutiveInsights": [
+    { "Icon": "sap-icon://accept",  "Color": "green",  "Text": "12 leases should be renegotiated",        "Sub": "Estimated annual saving: ₹ 28 Cr",      "Type": "Success" },
+    { "Icon": "sap-icon://trend-up","Color": "orange", "Text": "Rent for 18 locations is above market rate by > 15%", "Sub": "Opportunity: ₹ 42 Cr",         "Type": "Warning" },
+    { "Icon": "sap-icon://alert",   "Color": "red",    "Text": "5 critical contracts risk business disruption",        "Sub": "Action required immediately",    "Type": "Error"   },
+    { "Icon": "sap-icon://lightbulb","Color":"blue",   "Text": "Portfolio renewal expected to reduce costs by 14.8%", "Sub": "Potential savings: ₹ 185 Cr",   "Type": "Information" }
+  ],
+
+  "ExecutiveKPIs": {
+    "PropertyCount": 125,
+    "OccupiedProperties": 109,
+    "OccupancyRate": 87.20,
+    "RevenueCr": 4.85,
+    "CostCr": 3.52,
+    "ROI": 37.78,
+    "ActiveProjects": 42,
+    "CriticalProjects": 5,
+    "AIRecommendations": 8
+  },
+
+  "PropertyPortfolio": [
+    {
+      "PropertyId": "P1001",
+      "PropertyName": "Mumbai Tower A",
+      "City": "Mumbai",
+      "OccupancyPercent": 98,
+      "RevenueCr": 8.0,
+      "CostCr": 5.0,
+      "ROI": 60,
+      "LeaseExpiry": "2027-03-15",
+      "Status": "Green"
+    },
+    {
+      "PropertyId": "P1002",
+      "PropertyName": "Bangalore Tech Park",
+      "City": "Bangalore",
+      "OccupancyPercent": 92,
+      "RevenueCr": 9.5,
+      "CostCr": 6.2,
+      "ROI": 53,
+      "LeaseExpiry": "2027-05-20",
+      "Status": "Green"
+    },
+    {
+      "PropertyId": "P1003",
+      "PropertyName": "Chennai Plaza",
+      "City": "Chennai",
+      "OccupancyPercent": 65,
+      "RevenueCr": 3.5,
+      "CostCr": 2.3,
+      "ROI": 52,
+      "LeaseExpiry": "2027-01-10",
+      "Status": "Yellow"
+    },
+    {
+      "PropertyId": "P1004",
+      "PropertyName": "Hyderabad Hub",
+      "City": "Hyderabad",
+      "OccupancyPercent": 97,
+      "RevenueCr": 7.0,
+      "CostCr": 4.9,
+      "ROI": 43,
+      "LeaseExpiry": "2028-08-12",
+      "Status": "Green"
+    }
+  ],
+
+  "Projects": [
+    {
+      "ProjectId": "PRJ001",
+      "ProjectName": "REFX Rollout",
+      "BudgetCr": 15,
+      "ActualCr": 10,
+      "CompletionPercent": 72,
+      "Health": "Green"
+    },
+    {
+      "ProjectId": "PRJ002",
+      "ProjectName": "Lease Migration",
+      "BudgetCr": 8,
+      "ActualCr": 7.2,
+      "CompletionPercent": 85,
+      "Health": "Yellow"
+    },
+    {
+      "ProjectId": "PRJ003",
+      "ProjectName": "SAP Upgrade",
+      "BudgetCr": 20,
+      "ActualCr": 19,
+      "CompletionPercent": 78,
+      "Health": "Red"
+    },
+    {
+      "ProjectId": "PRJ004",
+      "ProjectName": "Portfolio Analytics",
+      "BudgetCr": 5,
+      "ActualCr": 2.1,
+      "CompletionPercent": 40,
+      "Health": "Green"
+    }
+  ],
+
+  "LeaseExpiryAnalysis": [
+    { "Month": "Jan-2027", "Contracts": 12 },
+    { "Month": "Feb-2027", "Contracts": 8 },
+    { "Month": "Mar-2027", "Contracts": 15 },
+    { "Month": "Apr-2027", "Contracts": 5 },
+    { "Month": "May-2027", "Contracts": 18 }
+  ],
+
+  "TopAssets": [
+    { "Property": "Bangalore Tech Park", "RevenueCr": 9.5 },
+    { "Property": "Mumbai Tower A",      "RevenueCr": 8.0 },
+    { "Property": "Hyderabad Hub",       "RevenueCr": 7.0 },
+    { "Property": "Chennai Plaza",       "RevenueCr": 3.5 }
+  ],
+
+  "AIInsights": [
+    {
+      "Priority": "High",
+      "Type": "Lease",
+      "Recommendation": "Renew Chennai Plaza lease within next 60 days",
+      "SavingsCr": 1.2
+    },
+    {
+      "Priority": "High",
+      "Type": "Project",
+      "Recommendation": "SAP Upgrade budget utilization crossed 95%",
+      "SavingsCr": 0
+    },
+    {
+      "Priority": "Medium",
+      "Type": "Occupancy",
+      "Recommendation": "Increase tenant acquisition campaign for Chennai Plaza",
+      "SavingsCr": 0.6
+    },
+    {
+      "Priority": "Medium",
+      "Type": "Portfolio",
+      "Recommendation": "Consolidate underutilized office space",
+      "SavingsCr": 2.5
+    }
+  ],
+
+  "HeatMap": [
+    { "Region": "North",  "Properties": 45, "Occupancy": 91 },
+    { "Region": "South",  "Properties": 32, "Occupancy": 86 },
+    { "Region": "West",   "Properties": 28, "Occupancy": 82 },
+    { "Region": "East",   "Properties": 20, "Occupancy": 79 }
+  ],
+
+  "ContractAnalysis": [
+    { "ContractId": "LC1001", "Property": "HYD001 - Hyderabad Tower A",    "Lessor": "Inorbit Malls Pvt Ltd", "City": "Hyderabad", "Type": "Retail",    "StartDate": "01-Apr-2022", "EndDate": "31-Mar-2027", "AnnualRent": "₹ 2.1 Cr",  "Status": "Active",    "RenewalStatus": "Renewed",        "Risk": "Green"  },
+    { "ContractId": "LC1002", "Property": "BLR004 - Bangalore Tech Park",  "Lessor": "DLF Ltd",               "City": "Bangalore", "Type": "Office",    "StartDate": "01-Jun-2021", "EndDate": "31-May-2026", "AnnualRent": "₹ 1.8 Cr",  "Status": "Active",    "RenewalStatus": "In Negotiation", "Risk": "Orange" },
+    { "ContractId": "LC1003", "Property": "DEL007 - Delhi Central Hub",    "Lessor": "Brigade Group",         "City": "Delhi",     "Type": "Warehouse", "StartDate": "15-Jan-2020", "EndDate": "14-Jan-2027", "AnnualRent": "₹ 3.2 Cr",  "Status": "Active",    "RenewalStatus": "To Be Renewed",  "Risk": "Orange" },
+    { "ContractId": "LC1004", "Property": "MUM001 - Mumbai BKC Tower",     "Lessor": "Phoenix Group",         "City": "Mumbai",    "Type": "Office",    "StartDate": "01-Mar-2023", "EndDate": "28-Feb-2028", "AnnualRent": "₹ 2.5 Cr",  "Status": "Active",    "RenewalStatus": "Renewed",        "Risk": "Green"  },
+    { "ContractId": "LC1005", "Property": "PUN001 - Pune IT Park",         "Lessor": "Inorbit Malls Pvt Ltd", "City": "Pune",      "Type": "Office",    "StartDate": "01-Jul-2022", "EndDate": "30-Jun-2027", "AnnualRent": "₹ 1.9 Cr",  "Status": "Active",    "RenewalStatus": "Renewed",        "Risk": "Green"  },
+    { "ContractId": "LC1006", "Property": "CHN002 - Chennai Plaza",        "Lessor": "DLF Ltd",               "City": "Chennai",   "Type": "Retail",    "StartDate": "01-Oct-2021", "EndDate": "30-Sep-2026", "AnnualRent": "₹ 1.4 Cr",  "Status": "Active",    "RenewalStatus": "In Negotiation", "Risk": "Yellow" },
+    { "ContractId": "LC1007", "Property": "KOL003 - Kolkata Warehouse",    "Lessor": "Brigade Group",         "City": "Kolkata",   "Type": "Warehouse", "StartDate": "01-Feb-2020", "EndDate": "31-Jan-2025", "AnnualRent": "₹ 0.9 Cr",  "Status": "Expired",   "RenewalStatus": "Not Renewed",    "Risk": "Red"    },
+    { "ContractId": "LC1008", "Property": "AHM005 - Ahmedabad Retail",     "Lessor": "Phoenix Group",         "City": "Ahmedabad", "Type": "Retail",    "StartDate": "01-May-2023", "EndDate": "30-Apr-2028", "AnnualRent": "₹ 1.1 Cr",  "Status": "Active",    "RenewalStatus": "Renewed",        "Risk": "Green"  },
+    { "ContractId": "LC1009", "Property": "NCR010 - Noida Office Complex", "Lessor": "DLF Ltd",               "City": "Noida",     "Type": "Office",    "StartDate": "01-Aug-2022", "EndDate": "31-Jul-2027", "AnnualRent": "₹ 2.8 Cr",  "Status": "Active",    "RenewalStatus": "Renewed",        "Risk": "Green"  },
+    { "ContractId": "LC1010", "Property": "BLR009 - Bangalore Warehouse",  "Lessor": "Brigade Group",         "City": "Bangalore", "Type": "Warehouse", "StartDate": "01-Dec-2020", "EndDate": "30-Nov-2025", "AnnualRent": "₹ 1.6 Cr",  "Status": "Active",    "RenewalStatus": "To Be Renewed",  "Risk": "Red"    }
+  ],
+
+  "ContractAnalysisSummary": {
+    "TotalContracts": 980,
+    "ActiveContracts": 912,
+    "ExpiredContracts": 35,
+    "TerminatedContracts": 33,
+    "AvgContractDurationYears": 5.2,
+    "NewContractsThisYear": 68,
+    "ByType": [
+      { "Type": "Retail Stores", "Count": 520, "Pct": "53%" },
+      { "Type": "Warehouses",    "Count": 210, "Pct": "21%" },
+      { "Type": "Offices",       "Count": 150, "Pct": "15%" },
+      { "Type": "Land Assets",   "Count": 70,  "Pct": "7%"  },
+      { "Type": "Others",        "Count": 30,  "Pct": "3%"  }
+    ],
+    "ByStatus": [
+      { "Status": "Active",     "Count": 912, "Pct": "93%", "Color": "#3a3" },
+      { "Status": "Expired",    "Count": 35,  "Pct": "4%",  "Color": "#e00" },
+      { "Status": "Terminated", "Count": 33,  "Pct": "3%",  "Color": "#aaa" }
+    ]
+  },
+
+  "ExpiryRiskDetails": [
+    { "ContractId": "LC1001", "Property": "HYD001 - Hyderabad Tower A",    "City": "Hyderabad", "ExpiryDate": "15-Jan-2027", "DaysLeft": 45,  "AnnualRent": "₹ 2.1 Cr", "Risk": "Critical", "RiskColor": "#e00", "Action": "Renew Immediately"   },
+    { "ContractId": "LC1005", "Property": "BLR004 - Bangalore Tech Park",  "City": "Bangalore", "ExpiryDate": "28-Jan-2027", "DaysLeft": 58,  "AnnualRent": "₹ 1.8 Cr", "Risk": "Critical", "RiskColor": "#e00", "Action": "Negotiate"           },
+    { "ContractId": "LC1010", "Property": "DEL007 - Delhi Central Hub",    "City": "Delhi",     "ExpiryDate": "10-Feb-2027", "DaysLeft": 71,  "AnnualRent": "₹ 3.2 Cr", "Risk": "High",     "RiskColor": "#f60", "Action": "Review"              },
+    { "ContractId": "LC1022", "Property": "MUM001 - Mumbai BKC Tower",     "City": "Mumbai",    "ExpiryDate": "22-Mar-2027", "DaysLeft": 112, "AnnualRent": "₹ 2.5 Cr", "Risk": "High",     "RiskColor": "#f60", "Action": "Renew"               },
+    { "ContractId": "LC1030", "Property": "PUN001 - Pune IT Park",         "City": "Pune",      "ExpiryDate": "18-Apr-2027", "DaysLeft": 139, "AnnualRent": "₹ 1.9 Cr", "Risk": "Medium",   "RiskColor": "#fc0", "Action": "Negotiate"           },
+    { "ContractId": "LC1042", "Property": "CHN002 - Chennai Plaza",        "City": "Chennai",   "ExpiryDate": "05-May-2027", "DaysLeft": 156, "AnnualRent": "₹ 1.4 Cr", "Risk": "Medium",   "RiskColor": "#fc0", "Action": "Review"              },
+    { "ContractId": "LC1055", "Property": "KOL003 - Kolkata Warehouse",    "City": "Kolkata",   "ExpiryDate": "20-Jun-2027", "DaysLeft": 202, "AnnualRent": "₹ 0.9 Cr", "Risk": "Low",      "RiskColor": "#3a3", "Action": "Monitor"             },
+    { "ContractId": "LC1060", "Property": "AHM005 - Ahmedabad Retail",     "City": "Ahmedabad", "ExpiryDate": "15-Jul-2027", "DaysLeft": 227, "AnnualRent": "₹ 1.1 Cr", "Risk": "Low",      "RiskColor": "#3a3", "Action": "Monitor"             }
+  ],
+
+  "ExpiryRiskBuckets": [
+    { "Label": "Critical (≤ 30 Days)",    "Count": 18,  "Pct": "1.8%",  "Color": "#e00", "Icon": "🔴" },
+    { "Label": "High (31–60 Days)",       "Count": 22,  "Pct": "2.2%",  "Color": "#f60", "Icon": "🟠" },
+    { "Label": "Elevated (61–90 Days)",   "Count": 17,  "Pct": "1.7%",  "Color": "#fa0", "Icon": "🟡" },
+    { "Label": "Moderate (91–180 Days)",  "Count": 124, "Pct": "12.7%", "Color": "#fc0", "Icon": "🟡" },
+    { "Label": "Safe (> 180 Days)",       "Count": 799, "Pct": "81.5%", "Color": "#3a3", "Icon": "🟢" }
+  ],
+
+  "RenewalAnalysis": [
+    { "ContractId": "LC1001", "Property": "HYD001 - Hyderabad Tower A",    "CurrentRent": "₹ 2.1 Cr",  "ProposedRent": "₹ 1.9 Cr",  "Saving": "₹ 0.2 Cr",  "NegotiationStatus": "Completed",    "Probability": 95, "Deadline": "01-Jan-2027", "AssignedTo": "Ravi Kumar"   },
+    { "ContractId": "LC1002", "Property": "BLR004 - Bangalore Tech Park",  "CurrentRent": "₹ 1.8 Cr",  "ProposedRent": "₹ 1.6 Cr",  "Saving": "₹ 0.2 Cr",  "NegotiationStatus": "In Progress",  "Probability": 72, "Deadline": "15-Jan-2027", "AssignedTo": "Priya Singh"  },
+    { "ContractId": "LC1003", "Property": "DEL007 - Delhi Central Hub",    "CurrentRent": "₹ 3.2 Cr",  "ProposedRent": "₹ 2.8 Cr",  "Saving": "₹ 0.4 Cr",  "NegotiationStatus": "Not Started",  "Probability": 55, "Deadline": "01-Feb-2027", "AssignedTo": "Amit Verma"   },
+    { "ContractId": "LC1004", "Property": "MUM001 - Mumbai BKC Tower",     "CurrentRent": "₹ 2.5 Cr",  "ProposedRent": "₹ 2.3 Cr",  "Saving": "₹ 0.2 Cr",  "NegotiationStatus": "Completed",    "Probability": 98, "Deadline": "15-Feb-2027", "AssignedTo": "Neha Joshi"   },
+    { "ContractId": "LC1005", "Property": "PUN001 - Pune IT Park",         "CurrentRent": "₹ 1.9 Cr",  "ProposedRent": "₹ 1.75 Cr", "Saving": "₹ 0.15 Cr", "NegotiationStatus": "In Progress",  "Probability": 80, "Deadline": "01-Mar-2027", "AssignedTo": "Ravi Kumar"   },
+    { "ContractId": "LC1006", "Property": "CHN002 - Chennai Plaza",        "CurrentRent": "₹ 1.4 Cr",  "ProposedRent": "₹ 1.3 Cr",  "Saving": "₹ 0.1 Cr",  "NegotiationStatus": "In Progress",  "Probability": 65, "Deadline": "15-Mar-2027", "AssignedTo": "Priya Singh"  },
+    { "ContractId": "LC1007", "Property": "KOL003 - Kolkata Warehouse",    "CurrentRent": "₹ 0.9 Cr",  "ProposedRent": "₹ 0.85 Cr", "Saving": "₹ 0.05 Cr", "NegotiationStatus": "Not Started",  "Probability": 40, "Deadline": "01-Apr-2027", "AssignedTo": "Amit Verma"   },
+    { "ContractId": "LC1008", "Property": "AHM005 - Ahmedabad Retail",     "CurrentRent": "₹ 1.1 Cr",  "ProposedRent": "₹ 1.0 Cr",  "Saving": "₹ 0.1 Cr",  "NegotiationStatus": "Completed",    "Probability": 92, "Deadline": "15-Apr-2027", "AssignedTo": "Neha Joshi"   }
+  ],
+
+  "RenewalAnalysisSummary": {
+    "TotalForRenewal": 181,
+    "Completed": 68,
+    "InProgress": 78,
+    "NotStarted": 35,
+    "TotalPotentialSaving": "₹ 185 Cr",
+    "AvgRenewalProbability": "74%",
+    "ByNegotiationStatus": [
+      { "Status": "Completed",   "Count": 68,  "Pct": "38%", "Color": "#3a3" },
+      { "Status": "In Progress", "Count": 78,  "Pct": "43%", "Color": "#39f" },
+      { "Status": "Not Started", "Count": 35,  "Pct": "19%", "Color": "#fa0" }
+    ]
+  },
+
+  "FinancialImpactDetails": [
+    { "Category": "Retail Stores", "CurrentRentCr": 520,  "ProjectedRentCr": 440, "SavingCr": 80,  "SavingPct": "15.4%", "Contracts": 520 },
+    { "Category": "Warehouses",    "CurrentRentCr": 280,  "ProjectedRentCr": 245, "SavingCr": 35,  "SavingPct": "12.5%", "Contracts": 210 },
+    { "Category": "Offices",       "CurrentRentCr": 320,  "ProjectedRentCr": 275, "SavingCr": 45,  "SavingPct": "14.1%", "Contracts": 150 },
+    { "Category": "Land Assets",   "CurrentRentCr": 90,   "ProjectedRentCr": 80,  "SavingCr": 10,  "SavingPct": "11.1%", "Contracts": 70  },
+    { "Category": "Others",        "CurrentRentCr": 40,   "ProjectedRentCr": 25,  "SavingCr": 15,  "SavingPct": "37.5%", "Contracts": 30  }
+  ],
+
+  "FinancialImpactSummary": {
+    "TotalCurrentRent": "₹ 1,250 Cr",
+    "TotalProjectedRent": "₹ 1,065 Cr",
+    "TotalSavings": "₹ 185 Cr",
+    "SavingsPct": "14.8%",
+    "EscalationRate": "8%",
+    "MarketRateDeviation": "+12%",
+    "ROIImprovement": "3.2%",
+    "QuarterlyBreakdown": [
+      { "Quarter": "Q1 FY26", "RentCr": 312, "SavingCr": 38 },
+      { "Quarter": "Q2 FY26", "RentCr": 318, "SavingCr": 45 },
+      { "Quarter": "Q3 FY26", "RentCr": 308, "SavingCr": 50 },
+      { "Quarter": "Q4 FY26", "RentCr": 312, "SavingCr": 52 }
+    ]
+  },
+
+  "KeyDates": [
+    { "EventId": "EV001", "ContractId": "LC1001", "Property": "HYD001 - Hyderabad Tower A",    "EventType": "Expiry",          "EventDate": "15-Jan-2027", "DaysLeft": 45,  "Priority": "Critical", "PriorityColor": "#e00", "AssignedTo": "Ravi Kumar",  "Notes": "Initiate renewal process immediately"          },
+    { "EventId": "EV002", "ContractId": "LC1002", "Property": "BLR004 - Bangalore Tech Park",  "EventType": "Renewal Deadline","EventDate": "15-Jan-2027", "DaysLeft": 45,  "Priority": "Critical", "PriorityColor": "#e00", "AssignedTo": "Priya Singh", "Notes": "Negotiation meeting scheduled for 10-Jan-2027" },
+    { "EventId": "EV003", "ContractId": "LC1003", "Property": "DEL007 - Delhi Central Hub",    "EventType": "Rent Review",     "EventDate": "01-Feb-2027", "DaysLeft": 62,  "Priority": "High",     "PriorityColor": "#f60", "AssignedTo": "Amit Verma",  "Notes": "Annual rent escalation clause review"          },
+    { "EventId": "EV004", "ContractId": "LC1004", "Property": "MUM001 - Mumbai BKC Tower",     "EventType": "Option Exercise", "EventDate": "28-Feb-2027", "DaysLeft": 89,  "Priority": "High",     "PriorityColor": "#f60", "AssignedTo": "Neha Joshi",  "Notes": "Exercise 5-year extension option"              },
+    { "EventId": "EV005", "ContractId": "LC1005", "Property": "PUN001 - Pune IT Park",         "EventType": "Expiry",          "EventDate": "30-Jun-2027", "DaysLeft": 211, "Priority": "Medium",   "PriorityColor": "#fc0", "AssignedTo": "Ravi Kumar",  "Notes": "Plan renewal 6 months in advance"              },
+    { "EventId": "EV006", "ContractId": "LC1006", "Property": "CHN002 - Chennai Plaza",        "EventType": "Rent Review",     "EventDate": "01-Apr-2027", "DaysLeft": 121, "Priority": "Medium",   "PriorityColor": "#fc0", "AssignedTo": "Priya Singh", "Notes": "Bi-annual rent review as per contract clause"  },
+    { "EventId": "EV007", "ContractId": "LC1007", "Property": "KOL003 - Kolkata Warehouse",    "EventType": "Inspection",      "EventDate": "15-Mar-2027", "DaysLeft": 104, "Priority": "Low",      "PriorityColor": "#3a3", "AssignedTo": "Amit Verma",  "Notes": "Annual property inspection due"                },
+    { "EventId": "EV008", "ContractId": "LC1008", "Property": "AHM005 - Ahmedabad Retail",     "EventType": "Payment Due",     "EventDate": "01-Jan-2027", "DaysLeft": 31,  "Priority": "High",     "PriorityColor": "#f60", "AssignedTo": "Neha Joshi",  "Notes": "Quarterly advance rent payment"                },
+    { "EventId": "EV009", "ContractId": "LC1009", "Property": "NCR010 - Noida Office Complex", "EventType": "Renewal Deadline","EventDate": "15-May-2027", "DaysLeft": 166, "Priority": "Medium",   "PriorityColor": "#fc0", "AssignedTo": "Ravi Kumar",  "Notes": "Start renewal 6 months before expiry"          },
+    { "EventId": "EV010", "ContractId": "LC1010", "Property": "BLR009 - Bangalore Warehouse",  "EventType": "Expiry",          "EventDate": "30-Nov-2025", "DaysLeft": -1,  "Priority": "Critical", "PriorityColor": "#e00", "AssignedTo": "Priya Singh", "Notes": "Already expired – urgent action required"      }
+  ],
+
+  "KeyDatesSummary": {
+    "TotalEventsNext30Days": 8,
+    "TotalEventsNext90Days": 24,
+    "TotalEventsNext180Days": 57,
+    "CriticalEvents": 5,
+    "HighPriorityEvents": 12,
+    "ByEventType": [
+      { "Type": "Expiry",           "Count": 57,  "Color": "#e00" },
+      { "Type": "Renewal Deadline", "Count": 38,  "Color": "#f60" },
+      { "Type": "Rent Review",      "Count": 45,  "Color": "#fc0" },
+      { "Type": "Option Exercise",  "Count": 22,  "Color": "#39f" },
+      { "Type": "Payment Due",      "Count": 48,  "Color": "#3a3" },
+      { "Type": "Inspection",       "Count": 30,  "Color": "#aaa" }
+    ]
+  },
+
+  "VendorAnalysisDetails": [
+    { "Lessor": "Inorbit Malls Pvt Ltd", "Contracts": 85,  "AnnualRent": "₹ 145 Cr", "PctOfTotal": "11.6%", "City": "Hyderabad",  "ContactPerson": "Rajesh Kumar",    "ContactEmail": "rajesh@inorbit.in",    "RenewalRate": "94%", "AvgDuration": "5.2 yrs", "RiskLevel": "Low",    "RiskColor": "#3a3", "LastReview": "Oct-2026", "NextReview": "Apr-2027" },
+    { "Lessor": "DLF Ltd",               "Contracts": 60,  "AnnualRent": "₹ 120 Cr", "PctOfTotal": "9.6%",  "City": "Delhi NCR",  "ContactPerson": "Priya Sharma",     "ContactEmail": "priya@dlf.in",         "RenewalRate": "88%", "AvgDuration": "4.8 yrs", "RiskLevel": "Low",    "RiskColor": "#3a3", "LastReview": "Sep-2026", "NextReview": "Mar-2027" },
+    { "Lessor": "Brigade Group",         "Contracts": 48,  "AnnualRent": "₹ 98 Cr",  "PctOfTotal": "7.8%",  "City": "Bangalore",  "ContactPerson": "Anand Rao",        "ContactEmail": "anand@brigade.in",     "RenewalRate": "82%", "AvgDuration": "4.5 yrs", "RiskLevel": "Medium", "RiskColor": "#fc0", "LastReview": "Nov-2026", "NextReview": "May-2027" },
+    { "Lessor": "Phoenix Group",         "Contracts": 42,  "AnnualRent": "₹ 85 Cr",  "PctOfTotal": "6.8%",  "City": "Mumbai",     "ContactPerson": "Sunita Patel",     "ContactEmail": "sunita@phoenix.in",    "RenewalRate": "90%", "AvgDuration": "5.0 yrs", "RiskLevel": "Low",    "RiskColor": "#3a3", "LastReview": "Oct-2026", "NextReview": "Apr-2027" },
+    { "Lessor": "Prestige Group",        "Contracts": 35,  "AnnualRent": "₹ 72 Cr",  "PctOfTotal": "5.8%",  "City": "Bangalore",  "ContactPerson": "Kiran Nair",       "ContactEmail": "kiran@prestige.in",    "RenewalRate": "78%", "AvgDuration": "4.2 yrs", "RiskLevel": "Medium", "RiskColor": "#fc0", "LastReview": "Aug-2026", "NextReview": "Feb-2027" },
+    { "Lessor": "Godrej Properties",     "Contracts": 28,  "AnnualRent": "₹ 58 Cr",  "PctOfTotal": "4.6%",  "City": "Pune",       "ContactPerson": "Meera Joshi",      "ContactEmail": "meera@godrej.in",      "RenewalRate": "85%", "AvgDuration": "4.9 yrs", "RiskLevel": "Low",    "RiskColor": "#3a3", "LastReview": "Sep-2026", "NextReview": "Mar-2027" },
+    { "Lessor": "Oberoi Realty",         "Contracts": 22,  "AnnualRent": "₹ 45 Cr",  "PctOfTotal": "3.6%",  "City": "Mumbai",     "ContactPerson": "Rahul Oberoi",     "ContactEmail": "rahul@oberoi.in",      "RenewalRate": "91%", "AvgDuration": "5.5 yrs", "RiskLevel": "Low",    "RiskColor": "#3a3", "LastReview": "Nov-2026", "NextReview": "May-2027" },
+    { "Lessor": "Hiranandani Group",     "Contracts": 18,  "AnnualRent": "₹ 38 Cr",  "PctOfTotal": "3.0%",  "City": "Thane",      "ContactPerson": "Deepa Singh",      "ContactEmail": "deepa@hiranandani.in", "RenewalRate": "75%", "AvgDuration": "3.8 yrs", "RiskLevel": "High",   "RiskColor": "#f60", "LastReview": "Jul-2026", "NextReview": "Jan-2027" },
+    { "Lessor": "Sobha Ltd",             "Contracts": 15,  "AnnualRent": "₹ 32 Cr",  "PctOfTotal": "2.6%",  "City": "Bangalore",  "ContactPerson": "Vijay Menon",      "ContactEmail": "vijay@sobha.in",       "RenewalRate": "80%", "AvgDuration": "4.3 yrs", "RiskLevel": "Medium", "RiskColor": "#fc0", "LastReview": "Oct-2026", "NextReview": "Apr-2027" },
+    { "Lessor": "Others",                "Contracts": 627, "AnnualRent": "₹ 557 Cr", "PctOfTotal": "44.6%", "City": "Pan India",  "ContactPerson": "Multiple",         "ContactEmail": "—",                    "RenewalRate": "83%", "AvgDuration": "4.6 yrs", "RiskLevel": "Low",    "RiskColor": "#3a3", "LastReview": "Various",  "NextReview": "Various"  }
+  ],
+
+  "VendorAnalysisSummary": {
+    "TotalLessors": 245,
+    "Top10Concentration": "55.4%",
+    "AvgRenewalRate": "85%",
+    "HighRiskLessors": 3,
+    "ContractsExpiring90Days": 12,
+    "TotalAnnualRent": "₹ 1,250 Cr"
+  },
+
+  "Documents": [
+    { "DocId": "D001", "ContractId": "LC1001", "Property": "HYD001 - Hyderabad Tower A",    "DocType": "Lease Agreement",     "FileName": "LC1001_LeaseAgreement_2022.pdf",    "UploadedBy": "Rajesh Kumar",  "UploadDate": "01-Apr-2022", "FileSize": "2.4 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "31-Mar-2027", "Tags": "Original, Signed" },
+    { "DocId": "D002", "ContractId": "LC1001", "Property": "HYD001 - Hyderabad Tower A",    "DocType": "Renewal Notice",      "FileName": "LC1001_RenewalNotice_2026.pdf",     "UploadedBy": "Priya Sharma",  "UploadDate": "15-Nov-2026", "FileSize": "0.8 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "—",           "Tags": "Renewal, Notice" },
+    { "DocId": "D003", "ContractId": "LC1002", "Property": "BLR004 - Bangalore Tech Park",  "DocType": "Lease Agreement",     "FileName": "LC1002_LeaseAgreement_2021.pdf",    "UploadedBy": "Anand Rao",     "UploadDate": "01-Jun-2021", "FileSize": "3.1 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "31-May-2026", "Tags": "Original, Signed" },
+    { "DocId": "D004", "ContractId": "LC1002", "Property": "BLR004 - Bangalore Tech Park",  "DocType": "Amendment",           "FileName": "LC1002_Amendment_2024.pdf",         "UploadedBy": "Anand Rao",     "UploadDate": "15-Mar-2024", "FileSize": "1.2 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "—",           "Tags": "Amendment, Rent Revision" },
+    { "DocId": "D005", "ContractId": "LC1003", "Property": "DEL007 - Delhi Central Hub",    "DocType": "Lease Agreement",     "FileName": "LC1003_LeaseAgreement_2020.pdf",    "UploadedBy": "Sunita Patel",  "UploadDate": "15-Jan-2020", "FileSize": "2.9 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "14-Jan-2027", "Tags": "Original, Signed" },
+    { "DocId": "D006", "ContractId": "LC1003", "Property": "DEL007 - Delhi Central Hub",    "DocType": "Inspection Report",   "FileName": "LC1003_Inspection_2026.pdf",        "UploadedBy": "Kiran Nair",    "UploadDate": "10-Oct-2026", "FileSize": "5.6 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "—",           "Tags": "Inspection, Annual" },
+    { "DocId": "D007", "ContractId": "LC1004", "Property": "MUM001 - Mumbai BKC Tower",     "DocType": "Lease Agreement",     "FileName": "LC1004_LeaseAgreement_2023.pdf",    "UploadedBy": "Meera Joshi",   "UploadDate": "01-Mar-2023", "FileSize": "2.7 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "28-Feb-2028", "Tags": "Original, Signed" },
+    { "DocId": "D008", "ContractId": "LC1004", "Property": "MUM001 - Mumbai BKC Tower",     "DocType": "Insurance Certificate","FileName": "LC1004_Insurance_2026.pdf",         "UploadedBy": "Meera Joshi",   "UploadDate": "01-Jan-2026", "FileSize": "0.5 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "31-Dec-2026", "Tags": "Insurance, Annual" },
+    { "DocId": "D009", "ContractId": "LC1005", "Property": "PUN001 - Pune IT Park",         "DocType": "Lease Agreement",     "FileName": "LC1005_LeaseAgreement_2022.pdf",    "UploadedBy": "Vijay Menon",   "UploadDate": "01-Jul-2022", "FileSize": "3.3 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "30-Jun-2027", "Tags": "Original, Signed" },
+    { "DocId": "D010", "ContractId": "LC1006", "Property": "CHN002 - Chennai Plaza",        "DocType": "Lease Agreement",     "FileName": "LC1006_LeaseAgreement_2021.pdf",    "UploadedBy": "Rahul Oberoi",  "UploadDate": "01-Oct-2021", "FileSize": "2.1 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "30-Sep-2026", "Tags": "Original, Signed" },
+    { "DocId": "D011", "ContractId": "LC1006", "Property": "CHN002 - Chennai Plaza",        "DocType": "Rent Escalation Notice","FileName": "LC1006_RentEscalation_2024.pdf",  "UploadedBy": "Deepa Singh",   "UploadDate": "01-Apr-2024", "FileSize": "0.4 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "—",           "Tags": "Escalation, Notice" },
+    { "DocId": "D012", "ContractId": "LC1007", "Property": "KOL003 - Kolkata Warehouse",    "DocType": "Lease Agreement",     "FileName": "LC1007_LeaseAgreement_2020.pdf",    "UploadedBy": "Rajesh Kumar",  "UploadDate": "01-Feb-2020", "FileSize": "1.9 MB",  "Status": "Expired",  "StatusColor": "#e00", "ExpiryDate": "31-Jan-2025", "Tags": "Original, Expired" },
+    { "DocId": "D013", "ContractId": "LC1007", "Property": "KOL003 - Kolkata Warehouse",    "DocType": "Termination Notice",  "FileName": "LC1007_TerminationNotice_2025.pdf", "UploadedBy": "Priya Sharma",  "UploadDate": "15-Feb-2025", "FileSize": "0.3 MB",  "Status": "Archived", "StatusColor": "#aaa", "ExpiryDate": "—",           "Tags": "Termination, Archived" },
+    { "DocId": "D014", "ContractId": "LC1008", "Property": "AHM005 - Ahmedabad Retail",     "DocType": "Lease Agreement",     "FileName": "LC1008_LeaseAgreement_2023.pdf",    "UploadedBy": "Anand Rao",     "UploadDate": "01-May-2023", "FileSize": "2.5 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "30-Apr-2028", "Tags": "Original, Signed" },
+    { "DocId": "D015", "ContractId": "LC1009", "Property": "NCR010 - NCR Office Complex",   "DocType": "Lease Agreement",     "FileName": "LC1009_LeaseAgreement_2022.pdf",    "UploadedBy": "Sunita Patel",  "UploadDate": "01-Aug-2022", "FileSize": "3.0 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "31-Jul-2027", "Tags": "Original, Signed" },
+    { "DocId": "D016", "ContractId": "LC1009", "Property": "NCR010 - NCR Office Complex",   "DocType": "Compliance Certificate","FileName": "LC1009_Compliance_2026.pdf",       "UploadedBy": "Kiran Nair",    "UploadDate": "15-Jun-2026", "FileSize": "1.1 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "14-Jun-2027", "Tags": "Compliance, Annual" },
+    { "DocId": "D017", "ContractId": "LC1010", "Property": "BLR009 - Bangalore Warehouse",  "DocType": "Lease Agreement",     "FileName": "LC1010_LeaseAgreement_2020.pdf",    "UploadedBy": "Meera Joshi",   "UploadDate": "01-Dec-2020", "FileSize": "2.2 MB",  "Status": "Active",   "StatusColor": "#3a3", "ExpiryDate": "30-Nov-2025", "Tags": "Original, Signed" },
+    { "DocId": "D018", "ContractId": "LC1010", "Property": "BLR009 - Bangalore Warehouse",  "DocType": "Renewal Draft",       "FileName": "LC1010_RenewalDraft_2025.pdf",      "UploadedBy": "Vijay Menon",   "UploadDate": "01-Oct-2025", "FileSize": "1.7 MB",  "Status": "Draft",    "StatusColor": "#39f", "ExpiryDate": "—",           "Tags": "Renewal, Draft" }
+  ],
+
+  "DocumentsSummary": {
+    "TotalDocuments": 1842,
+    "ActiveDocuments": 1650,
+    "ExpiredDocuments": 112,
+    "DraftDocuments": 80,
+    "ByDocType": [
+      { "Type": "Lease Agreement",       "Count": 980,  "Color": "#0070f2" },
+      { "Type": "Amendment",             "Count": 245,  "Color": "#3a3" },
+      { "Type": "Renewal Notice",        "Count": 182,  "Color": "#f90" },
+      { "Type": "Inspection Report",     "Count": 165,  "Color": "#39f" },
+      { "Type": "Insurance Certificate", "Count": 148,  "Color": "#9b59b6" },
+      { "Type": "Others",                "Count": 122,  "Color": "#aaa" }
+    ]
+  }
+}

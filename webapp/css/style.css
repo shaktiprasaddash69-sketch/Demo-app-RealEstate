@@ -1,0 +1,234 @@
+/* ── Dashboard Shell ─────────────────────────────────────────── */
+.dashPage { background: #f5f6fa; }
+.dashHeader {
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 1rem 1.5rem 0.5rem;
+}
+.dashTitle { font-size: 1.5rem; font-weight: 700; color: #1a1a2e; margin: 0; }
+.dashSubtitle { font-size: 0.85rem; color: #666; margin: 0.2rem 0 0; }
+
+/* ── Filter Bar ──────────────────────────────────────────────── */
+.filterBar {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.5rem 1.5rem;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    flex-wrap: wrap;
+}
+.filterLabel { font-size: 0.75rem; color: #888; margin-bottom: 0.1rem; }
+
+/* ── Tab Navigation ──────────────────────────────────────────── */
+.dashTabs { background: #fff; border-bottom: 2px solid #e0e0e0; }
+
+/* ── KPI Tiles Row ───────────────────────────────────────────── */
+.kpiRow {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    padding: 1rem 1.5rem;
+}
+.kpiTile {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    padding: 0.9rem 1.1rem;
+    min-width: 130px;
+    flex: 1 1 130px;
+    display: flex; flex-direction: column; gap: 0.2rem;
+    border-top: 3px solid #0070f2;
+}
+.kpiTile.red    { border-top-color: #e00; }
+.kpiTile.orange { border-top-color: #f60; }
+.kpiTile.green  { border-top-color: #0a0; }
+.kpiTile.blue   { border-top-color: #0070f2; }
+.kpiValue { font-size: 1.4rem; font-weight: 700; color: #1a1a2e; line-height: 1.1; }
+.kpiLabel { font-size: 0.72rem; color: #555; }
+.kpiTrend { font-size: 0.72rem; font-weight: 600; }
+.kpiTrend.up   { color: #0a0; }
+.kpiTrend.down { color: #e00; }
+.kpiSub { font-size: 0.65rem; color: #999; }
+
+/* ── Section Grid ────────────────────────────────────────────── */
+.dashGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 0.75rem;
+    padding: 0 1.5rem 0.75rem;
+}
+.dashGrid2col { grid-template-columns: 1fr 1fr; }
+.dashGrid3col { grid-template-columns: 1fr 1fr 1fr; }
+.dashGrid4col { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.span2 { grid-column: span 2; }
+.span3 { grid-column: span 3; }
+
+/* ── Card ────────────────────────────────────────────────────── */
+.dashCard {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    padding: 1rem;
+    overflow: hidden;
+}
+.cardTitle {
+    font-size: 0.85rem; font-weight: 700; color: #1a1a2e;
+    margin-bottom: 0.75rem;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.cardViewAll { font-size: 0.75rem; color: #0070f2; cursor: pointer; }
+
+/* ── Expiry Risk Legend ──────────────────────────────────────── */
+.riskCenter {
+    display: flex; flex-direction: column; align-items: center;
+    margin-bottom: 0.5rem;
+}
+.riskBigNum { font-size: 2rem; font-weight: 700; color: #e00; }
+.riskBigLabel { font-size: 0.75rem; color: #e00; font-weight: 600; }
+.riskLegend { display: flex; flex-direction: column; gap: 0.35rem; }
+.riskRow { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; }
+.riskDot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.riskCount { margin-left: auto; font-weight: 600; color: #333; }
+.riskPct   { color: #888; min-width: 3rem; text-align: right; }
+
+/* ── Renewal Status Donut (CSS-only) ────────────────────────── */
+.renewalDonut {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.donutWrap {
+    position: relative; width: 90px; height: 90px; flex-shrink: 0;
+}
+.donutLabel {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+}
+.donutBigNum { font-size: 1.1rem; font-weight: 700; color: #1a1a2e; }
+.donutSub    { font-size: 0.6rem; color: #888; }
+.renewalLegend { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+.renewalRow { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; }
+.renewalDot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.renewalCount { margin-left: auto; font-weight: 600; }
+.renewalPct   { color: #888; min-width: 2.5rem; text-align: right; }
+
+/* ── Financial Impact Bars ───────────────────────────────────── */
+.fiBars { display: flex; flex-direction: column; gap: 0.5rem; }
+.fiRow  { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; }
+.fiBarLabel { min-width: 9rem; color: #555; }
+.fiBarTrack { flex: 1; height: 12px; background: #eee; border-radius: 6px; overflow: hidden; }
+.fiBarFill  { height: 100%; border-radius: 6px; }
+.fiBarVal   { min-width: 5.5rem; text-align: right; font-weight: 600; color: #333; }
+.fiNote {
+    margin-top: 0.75rem; padding: 0.5rem 0.6rem;
+    background: #f0faf0; border-left: 3px solid #0a0;
+    border-radius: 4px; font-size: 0.72rem; color: #333;
+}
+
+/* ── Inline Table ────────────────────────────────────────────── */
+.dashTable { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.dashTable th {
+    text-align: left; padding: 0.35rem 0.4rem;
+    border-bottom: 2px solid #e8e8e8;
+    color: #888; font-weight: 600; white-space: nowrap;
+}
+.dashTable td {
+    padding: 0.35rem 0.4rem;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+.dashTable tr:last-child td { border-bottom: none; }
+.dashTable .link { color: #0070f2; cursor: pointer; font-weight: 600; }
+
+/* ── Risk / Status Badges ────────────────────────────────────── */
+.badge {
+    display: inline-block; width: 10px; height: 10px;
+    border-radius: 50%;
+}
+.badge.red    { background: #e00; }
+.badge.orange { background: #f60; }
+.badge.yellow { background: #fc0; }
+.badge.green  { background: #0a0; }
+
+.actionBtn {
+    display: inline-block; padding: 0.15rem 0.55rem;
+    border-radius: 12px; font-size: 0.7rem; font-weight: 600;
+    cursor: pointer; border: 1px solid;
+}
+.actionBtn.renew     { color: #0070f2; border-color: #0070f2; background: #e8f2ff; }
+.actionBtn.negotiate { color: #f60;    border-color: #f60;    background: #fff4ec; }
+.actionBtn.review    { color: #888;    border-color: #bbb;    background: #f5f5f5; }
+
+/* ── Renewal Prediction ──────────────────────────────────────── */
+.predWrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.predCircle {
+    width: 90px; height: 90px; border-radius: 50%;
+    border: 8px solid #0070f2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.predPct  { font-size: 1.4rem; font-weight: 700; color: #0070f2; }
+.predSub  { font-size: 0.6rem; color: #888; }
+.predNote { font-size: 0.7rem; color: #555; text-align: center; }
+.factorList { display: flex; flex-direction: column; gap: 0.3rem; }
+.factorRow  { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; }
+.aiBox {
+    margin-top: 0.5rem; padding: 0.4rem 0.6rem;
+    background: #fffbea; border-left: 3px solid #fc0;
+    border-radius: 4px; font-size: 0.72rem; color: #555;
+}
+
+/* ── Portfolio Donut Legend ──────────────────────────────────── */
+.portWrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.portLegend { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+.portRow { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; }
+.portDot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.portCount { margin-left: auto; font-weight: 600; }
+.portPct   { color: #888; min-width: 2.5rem; text-align: right; }
+
+/* ── Renewal Actions Bars ────────────────────────────────────── */
+.raBars { display: flex; flex-direction: column; gap: 0.45rem; }
+.raRow  { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; }
+.raLabel { min-width: 9rem; color: #555; }
+.raBarTrack { flex: 1; height: 14px; background: #eee; border-radius: 6px; overflow: hidden; }
+.raBarFill  { height: 100%; border-radius: 6px; }
+.raCount { min-width: 2rem; text-align: right; font-weight: 600; color: #333; }
+
+/* ── Executive Insights ──────────────────────────────────────── */
+.insightGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    padding: 0 1.5rem 0.75rem;
+}
+.insightCard {
+    background: #fff; border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    padding: 0.75rem 1rem;
+    display: flex; align-items: flex-start; gap: 0.6rem;
+}
+.insightCard.success { border-left: 4px solid #0a0; }
+.insightCard.warning { border-left: 4px solid #f60; }
+.insightCard.error   { border-left: 4px solid #e00; }
+.insightCard.info    { border-left: 4px solid #0070f2; }
+.insightText { font-size: 0.78rem; font-weight: 600; color: #1a1a2e; }
+.insightSub  { font-size: 0.7rem; color: #666; margin-top: 0.15rem; }
+
+/* ── Quick Actions ───────────────────────────────────────────── */
+.qaRow {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    padding: 0 1.5rem 1rem;
+}
+.qaBtn {
+    display: flex; align-items: center; gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: #fff; border: 1px solid #d0d0d0;
+    border-radius: 6px; font-size: 0.8rem; color: #0070f2;
+    cursor: pointer; font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+/* ── Lease Cost Benchmark Bars ───────────────────────────────── */
+.benchGrid { display: flex; flex-direction: column; gap: 0.5rem; }
+.benchRow  { display: flex; align-items: flex-end; gap: 0.3rem; }
+.benchLabel { font-size: 0.7rem; color: #888; text-align: center; min-width: 3.5rem; }
+.benchBarGroup { display: flex; gap: 2px; align-items: flex-end; }
+.benchBar { width: 18px; border-radius: 3px 3px 0 0; }
+
+/* ── SVG donut helper ────────────────────────────────────────── */
+.svgDonut { overflow: visible; }
